@@ -219,9 +219,13 @@ Upd: Добавлен Mode 3 "Mute", глушит вывод аналогово�
 
 //@090      - add mode 3 "MUTE" to disable analog input for left stick
 
-//@091      - Обновлён @044. В код эмуляции DS4 добавлен проброс IMU RAW данных, например для Steam input, rpcs3  др. эмуляторов (пайплайн JCAdvance -> DS4_REPORT_EX). Полностью притворяемся DS4 со всем плюшками. Для аналога юзаем stick as triggers. Добавлена настройка DS4GyroToSteam. 0 - посылает необработанные raw данные (конечная настройка на стороне Steam, rpcs3). 1 - Основная настройка на стороне JCadvance. Суть: В Steam нет некоторых плюшек JCAdvance, а если и есть - настройка сплошная боль.  Настройка всего (кроме кнопок Steam input > игра) происходит в эмуляторе, а сам стим получает уже обработанные данные, в том числе (anti)deadzone, linearity, EMA, Parametric Gyro Accel, Gyro control delay, Action Layer (в т. числе MUTE). Все гиро настройки передаются от мыши. Сам Gyro Mouse/Stcik в JCadvance отключается, чтобы не мешал.  В самом стиме включаем поддержку Sony gamepads, убираем все настройки в 0 или default чтобы не мешали, Gyro Space ставим, например yaw (не будет двойного gyro space пересчёта), скорость gyro 16200 (по крайней мере для Source engine это соответствует JCadvance sense 100 / 3375px), множитель 1.0. Настраиваем кнопки, в игре Gyro sense = 1.0. Естественно это всё только для Nintendo геймпадов.
+//@091      - Обновлён @044. В код эмуляции DS4 добавлен проброс IMU RAW данных, например для Steam input, rpcs3  др. эмуляторов (пайплайн JCAdvance -> DS4_REPORT_EX). Полностью притворяемся DS4 со всем плюшками. Для аналога юзаем stick as triggers. Добавлена настройка DS4GyroToSteam. <br>
+0 - посылает необработанные raw данные (конечная настройка на стороне Steam, rpcs3). <br>
+1 - Основная настройка на стороне JCadvance. <br>
+Суть: В Steam нет некоторых плюшек JCAdvance, а если и есть - настройка сплошная боль.  Настройка всего (кроме кнопок Steam input > игра) происходит в эмуляторе, а сам стим получает уже обработанные данные, в том числе (anti)deadzone, linearity, EMA, Parametric Gyro Accel, Gyro control delay, Action Layer (в т. числе MUTE). Все гиро настройки передаются от мыши. Сам Gyro Mouse/Stcik в JCadvance отключается, чтобы не мешал.  В самом стиме включаем поддержку Sony gamepads, убираем все настройки в 0 или default чтобы не мешали, Gyro Space ставим, например yaw (не будет двойного gyro space пересчёта), скорость gyro 16200 (по крайней мере для Source engine это соответствует JCadvance sense 100 / 3375px), множитель 1.0. Настраиваем кнопки, в игре Gyro sense = 1.0. Естественно это всё только для Nintendo геймпадов.
 
-//@xxx      - Небольшие фиксы:
+//@xxx      - Небольшие фиксы: <br>
+
 2. В MotionDrivingMode на парных Joy-Con ломается EMA гироскопа:
     Перед блоком вождения проверяется isGyroAimingActive, который опирается на PrimaryGamepad.GamepadActionMode (а не на effectiveAimMode). Поскольку в машине GamepadActionMode == MotionDrivingMode, isGyroAimingActive всегда false на каждом кадре сбрасывается WasGyroActive = false внутри if (isAimActive) на каждом кадре обнуляются EmaGyroX/Y/Z.
 
